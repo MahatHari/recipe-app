@@ -1,0 +1,243 @@
+.shopping-list-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.shopping-list-empty h2 {
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 16px;
+}
+
+.shopping-list-empty p {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 24px;
+}
+
+.button-back {
+    padding: 12px 24px;
+    background-color: #4169E1;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.button-back:hover {
+    background-color: #3158c9;
+}
+
+.shopping-list-container {
+    padding: 20px;
+}
+
+.shopping-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.shopping-list-header h2 {
+    font-size: 28px;
+    color: #333;
+}
+
+.button-clear {
+    padding: 10px 20px;
+    background-color: #DC143C;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.button-clear:hover {
+    background-color: #b91233;
+}
+
+.shopping-list-content {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.selected-recipes-section {
+    flex: 1;
+    min-width: 300px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.selected-recipes-section h3 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #ddd;
+}
+
+.recipes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.selected-recipe-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background-color: white;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.recipe-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.recipe-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    cursor: pointer;
+}
+
+.recipe-name:hover {
+    text-decoration: underline;
+}
+
+.recipe-ingredients-count {
+    font-size: 14px;
+    color: #666;
+}
+
+.button-remove-recipe {
+    padding: 6px 12px;
+    background-color: #DC143C;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.button-remove-recipe:hover {
+    background-color: #b91233;
+}
+
+.ingredients-section {
+    flex: 2;
+    min-width: 400px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.ingredients-section h3 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #ddd;
+}
+
+.ingredients-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ingredient-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    background-color: white;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.ingredient-item:hover {
+    background-color: #fafafa;
+}
+
+.ingredient-item.checked {
+    background-color: #e8f5e9;
+    opacity: 0.7;
+}
+
+.ingredient-checkbox {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #4CAF50;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.ingredient-item.checked .ingredient-checkbox {
+    background-color: #4CAF50;
+    border-color: #4CAF50;
+    color: white;
+}
+
+.ingredient-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ingredient-quantity {
+    font-size: 14px;
+    font-weight: 600;
+    color: #4CAF50;
+}
+
+.ingredient-name {
+    font-size: 16px;
+    color: #333;
+}
+
+.ingredient-item.checked .ingredient-name {
+    text-decoration: line-through;
+    color: #888;
+}
+
+.ingredient-original {
+    font-size: 12px;
+    color: #888;
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 1px dashed #ddd;
+}
+
+.original-ingredient {
+    margin-top: 2px;
+    font-style: italic;
+}

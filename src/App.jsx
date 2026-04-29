@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { useDispatch } from 'react-redux';
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { useSelector } from "react-redux";
@@ -8,6 +8,7 @@ import CreateRecipe from './components/CreatRecipe';
 import NavBar from './components/NavBar';
 import RecipeDetails from './components/RecipeDetails';
 import UpdateRecipeForm from './components/UpdateRecipeForm';
+import ShoppingList from './components/ShoppingList';
 
 import RecipeList from './components/RecipeList';
 import { fetchRecipes } from './features/receipeSlice';
@@ -33,6 +34,7 @@ function App() {
           <Route path='create' element ={<CreateRecipe />} />
           <Route path='update/:id' element={<UpdateRecipeForm />}/>
           <Route path='recipe/:id' element={<RecipeDetails />}/>
+          <Route path='shopping-list' element={<ShoppingList />}/>
         </Routes>
       }
       </div>
