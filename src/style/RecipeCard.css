@@ -93,3 +93,17 @@
     background-color:#DC143C;
     color: #D3D3D3
 }
+.button-shopping{
+    background-color:#FFA500;
+    color: #333333
+}
+.button-shopping.in-list{
+    background-color:#32CD32;
+    color: #FFFFFF
+}
+.card-actions button{
+    width: auto;
+    min-width: 100px;
+    padding: 4px 8px;
+    margin: 0 2px;
+}

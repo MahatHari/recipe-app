@@ -1,4 +1,4 @@
-recipe-details {
+.recipe-details {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -41,5 +41,46 @@ recipe-details {
     padding: 4px;
     
 
+  }
+  
+  .recipe-actions {
+    padding: 16px;
+    background-color: #f5f5f5;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items:center;
+    margin-top: 20px;
+    border-radius: 8px;
+  }
+  
+  .recipe-actions button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  
+  .button-shopping-details {
+    background-color: #FFA500;
+    color: #333333;
+  }
+  
+  .button-shopping-details.in-list {
+    background-color: #32CD32;
+    color: #FFFFFF;
+  }
+  
+  .button-edit-details {
+    background-color:#4169E1;
+    color: #D3D3D3;
+  }
+  
+  .button-delete-details {
+    background-color:#DC143C;
+    color: #D3D3D3;
   }
   
