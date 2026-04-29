@@ -1,8 +1,9 @@
 import React from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
 
 import { deleteRecipe } from "../features/receipeSlice";
+import { toggleRecipeInShoppingList, selectSelectedRecipeIds } from '../features/shoppingListSlice';
 import chickenCurry from '../assets/chicken-curry.jpeg'
 import '../style/RecipeCard.css'
 
@@ -10,7 +11,8 @@ const RecipeCard = ({recipe}) => {
     const {recipeName, author, prepTime, cookTime, category, servings, id }=recipe
     const navigate= useNavigate()
     const dispatch= useDispatch()
-   
+    const selectedRecipeIds = useSelector(selectSelectedRecipeIds)
+    const isInShoppingList = selectedRecipeIds.includes(id)
 
     const readMore=()=>{
      navigate(`recipe/${id}`)
@@ -26,6 +28,10 @@ const RecipeCard = ({recipe}) => {
         dispatch(deleteRecipe(id))
         :navigate("/")
       navigate("/")
+    }
+
+    const toggleShoppingList = () => {
+        dispatch(toggleRecipeInShoppingList(id))
     }
 
 
@@ -52,6 +58,9 @@ const RecipeCard = ({recipe}) => {
         <button className='button-more' onClick={readMore}>Read more</button>
         <button className='button-edit' onClick={editRecipe}>Edit</button>
         <button className='button-delete' onClick={deleteRecipeFn}>Delete</button>
+        <button className={`button-shopping ${isInShoppingList ? 'in-list' : ''}`} onClick={toggleShoppingList}>
+            {isInShoppingList ? 'Remove from List' : 'Add to Shopping List'}
+        </button>
     </div>
   </div>
   )

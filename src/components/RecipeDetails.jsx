@@ -1,14 +1,17 @@
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 
 import "../style/RecipeDetails.css";
 import chickenCurry from "../assets/chicken-curry.jpeg";
-import { fetchRecipes } from "../features/receipeSlice";
+import { fetchRecipes, deleteRecipe } from "../features/receipeSlice";
+import { toggleRecipeInShoppingList, selectSelectedRecipeIds } from '../features/shoppingListSlice';
 
 const RecipeDetails = () => {
   const dispatch= useDispatch()
+  const navigate = useNavigate()
   const { recipesData} = useSelector((state) => state.recipes);
+  const selectedRecipeIds = useSelector(selectSelectedRecipeIds)
   
   useEffect(()=>{
     if(recipesData.length==0){
@@ -17,6 +20,26 @@ const RecipeDetails = () => {
   },[dispatch, recipesData])
   const { id } = useParams();
  const recipe = recipesData?.find((x) => String(x.id) === id);
+ const isInShoppingList = recipe ? selectedRecipeIds.includes(recipe.id) : false;
+
+  const toggleShoppingList = () => {
+    if (recipe) {
+      dispatch(toggleRecipeInShoppingList(recipe.id))
+    }
+  }
+
+  const editRecipe=()=>{
+    navigate(`/update/${id}`)
+  }
+  
+  const deleteRecipeFn=()=>{
+    const result= window.confirm("Are you sure you want to delete this recipe?")
+    if(result){
+      dispatch(deleteRecipe(recipe.id))
+      navigate("/")
+    }
+  }
+
   if(recipe){
     return ( 
       (<div className="recipe-details">
@@ -55,6 +78,13 @@ const RecipeDetails = () => {
                   </ul>
                   <h3>Notes:</h3>
                   <p>{recipe.notes}</p>
+                </div>
+                <div className="recipe-actions">
+                  <button className={`button-shopping-details ${isInShoppingList ? 'in-list' : ''}`} onClick={toggleShoppingList}>
+                    {isInShoppingList ? 'Remove from Shopping List' : 'Add to Shopping List'}
+                  </button>
+                  <button className='button-edit-details' onClick={editRecipe}>Edit Recipe</button>
+                  <button className='button-delete-details' onClick={deleteRecipeFn}>Delete Recipe</button>
                 </div>
         </div>
       </div>)
