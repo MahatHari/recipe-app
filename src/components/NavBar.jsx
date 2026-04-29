@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { Link, useLocation } from 'react-router-dom'
 
 import { searchRecipe } from '../features/receipeSlice'
+import { selectSelectedRecipeIds } from '../features/shoppingListSlice'
 import '../style/NavBar.css'
 
 
@@ -14,6 +15,8 @@ const NavBar = () => {
     const dispatch= useDispatch();
     let location= useLocation();
     const recipes =useSelector((state)=>state.recipes.recipesData)
+    const selectedRecipeIds = useSelector(selectSelectedRecipeIds)
+    
     useEffect(()=>{
         location.pathname==='/'? setSearchBar(true):setSearchBar(false);
     },[location])
@@ -32,6 +35,9 @@ const NavBar = () => {
                     </li>
                     <li className="nav-item">
                     <Link className="nav-link" to={"/"}>All Recipes({recipes.length})</Link>
+                    </li>
+                    <li className="nav-item">
+                    <Link className="nav-link shopping-link" to={"/shopping-list"}>Shopping List({selectedRecipeIds.length})</Link>
                     </li>
                 </ul>
             </div>
