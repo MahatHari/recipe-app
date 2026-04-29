@@ -1,6 +1,40 @@
 import { createSlice, createSelector } from "@reduxjs/toolkit"
 import { deleteRecipe } from "./receipeSlice"
 
+const unitNormalizationMap = {
+    'cups': 'cup',
+    'cup': 'cup',
+    'tsps': 'tsp',
+    'tsp': 'tsp',
+    'tbsps': 'tbsp',
+    'tbsp': 'tbsp',
+    'pounds': 'pound',
+    'pound': 'pound',
+    'lbs': 'pound',
+    'lb': 'pound',
+    'ounces': 'oz',
+    'ounce': 'oz',
+    'oz': 'oz',
+    'grams': 'g',
+    'gram': 'g',
+    'g': 'g',
+    'kilograms': 'kg',
+    'kilogram': 'kg',
+    'kg': 'kg',
+    'milliliters': 'ml',
+    'milliliter': 'ml',
+    'ml': 'ml',
+    'liters': 'l',
+    'liter': 'l',
+    'l': 'l'
+}
+
+function normalizeUnit(unit) {
+    if (!unit) return ''
+    const lowerUnit = unit.toLowerCase().trim()
+    return unitNormalizationMap[lowerUnit] || lowerUnit
+}
+
 const initialState = {
     selectedRecipeIds: []
 }
@@ -51,6 +85,7 @@ export const selectShoppingListIngredients = createSelector(
         recipes.forEach(recipe => {
             recipe.ingredients.forEach(ingredient => {
                 const parsed = parseIngredient(ingredient)
+                const normalizedUnit = normalizeUnit(parsed.unit)
                 const key = generateIngredientKey(parsed.name, parsed.unit)
                 
                 if (ingredientMap[key]) {
@@ -58,10 +93,10 @@ export const selectShoppingListIngredients = createSelector(
                         ingredientMap[key].quantity, 
                         parsed.quantity, 
                         ingredientMap[key].unit, 
-                        parsed.unit
+                        normalizedUnit
                     )
-                    if (parsed.unit && !ingredientMap[key].unit) {
-                        ingredientMap[key].unit = parsed.unit
+                    if (normalizedUnit && !ingredientMap[key].unit) {
+                        ingredientMap[key].unit = normalizedUnit
                     }
                     ingredientMap[key].originalIngredients.push(ingredient)
                 } else {
@@ -69,7 +104,7 @@ export const selectShoppingListIngredients = createSelector(
                         key: key,
                         name: parsed.name,
                         quantity: parsed.quantity,
-                        unit: parsed.unit,
+                        unit: normalizedUnit,
                         originalIngredients: [ingredient]
                     }
                 }
@@ -82,7 +117,7 @@ export const selectShoppingListIngredients = createSelector(
 
 function generateIngredientKey(name, unit) {
     const normalizedName = name.toLowerCase().trim()
-    const normalizedUnit = unit ? unit.toLowerCase().trim() : ''
+    const normalizedUnit = normalizeUnit(unit)
     return normalizedUnit ? `${normalizedName}::${normalizedUnit}` : normalizedName
 }
 
