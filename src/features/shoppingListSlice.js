@@ -51,7 +51,7 @@ export const selectShoppingListIngredients = createSelector(
         recipes.forEach(recipe => {
             recipe.ingredients.forEach(ingredient => {
                 const parsed = parseIngredient(ingredient)
-                const key = parsed.name.toLowerCase()
+                const key = generateIngredientKey(parsed.name, parsed.unit)
                 
                 if (ingredientMap[key]) {
                     ingredientMap[key].quantity = combineQuantities(
@@ -66,6 +66,7 @@ export const selectShoppingListIngredients = createSelector(
                     ingredientMap[key].originalIngredients.push(ingredient)
                 } else {
                     ingredientMap[key] = {
+                        key: key,
                         name: parsed.name,
                         quantity: parsed.quantity,
                         unit: parsed.unit,
@@ -78,6 +79,12 @@ export const selectShoppingListIngredients = createSelector(
         return Object.values(ingredientMap)
     }
 )
+
+function generateIngredientKey(name, unit) {
+    const normalizedName = name.toLowerCase().trim()
+    const normalizedUnit = unit ? unit.toLowerCase().trim() : ''
+    return normalizedUnit ? `${normalizedName}::${normalizedUnit}` : normalizedName
+}
 
 function parseIngredient(ingredient) {
     const patterns = [

@@ -28,12 +28,12 @@ const ShoppingList = () => {
         }
     }
 
-    const toggleIngredientCheck = (index) => {
+    const toggleIngredientCheck = (ingredientKey) => {
         const newChecked = new Set(checkedIngredients)
-        if (newChecked.has(index)) {
-            newChecked.delete(index)
+        if (newChecked.has(ingredientKey)) {
+            newChecked.delete(ingredientKey)
         } else {
-            newChecked.add(index)
+            newChecked.add(ingredientKey)
         }
         setCheckedIngredients(newChecked)
     }
@@ -93,14 +93,14 @@ const ShoppingList = () => {
                 <div className="ingredients-section">
                     <h3>Ingredients ({ingredients.length})</h3>
                     <div className="ingredients-list">
-                        {ingredients.map((ingredient, index) => (
+                        {ingredients.map((ingredient) => (
                             <div 
-                                key={index} 
-                                className={`ingredient-item ${checkedIngredients.has(index) ? 'checked' : ''}`}
-                                onClick={() => toggleIngredientCheck(index)}
+                                key={ingredient.key} 
+                                className={`ingredient-item ${checkedIngredients.has(ingredient.key) ? 'checked' : ''}`}
+                                onClick={() => toggleIngredientCheck(ingredient.key)}
                             >
                                 <div className="ingredient-checkbox">
-                                    {checkedIngredients.has(index) ? '✓' : ''}
+                                    {checkedIngredients.has(ingredient.key) ? '✓' : ''}
                                 </div>
                                 <div className="ingredient-content">
                                     <span className="ingredient-quantity">
